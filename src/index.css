@@ -1,0 +1,351 @@
+:root {
+  --primary-color: #0078d4;
+  /* Azure Blue */
+  --secondary-color: #FF9900;
+  /* AWS Orange */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  /* Glass effect */
+  --text-color: #333333;
+  --bg-image: url('/bg.png');
+  --header-text: white;
+  --input-bg: rgba(255, 255, 255, 0.8);
+  --input-text: #333;
+  --btn-text: white;
+  --option-bg: white;
+  --option-text: #333;
+  --option-border: #e0e0e0;
+
+  --font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  --logo-azure: #51c4d3;
+  --logo-aws: #ffac30;
+}
+
+body.dark {
+  --card-bg: rgba(30, 30, 30, 0.9);
+  --text-color: #f0f0f0;
+  --bg-image: url('/bg.png');
+  /* Keep same bg or use darker one, using overlay trick instead */
+  --input-bg: rgba(60, 60, 60, 0.8);
+  --input-text: #f0f0f0;
+  --option-bg: #2b2b2b;
+  --option-text: #f0f0f0;
+  --option-border: #444;
+  --shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.6);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  color: var(--text-color);
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  /* Background Image Setup */
+  background: var(--bg-image) no-repeat center center fixed !important;
+  background-size: cover !important;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+body.dark {
+  background-blend-mode: multiply;
+  background-color: rgba(0, 0, 0, 0.7) !important;
+  /* Darken bg image in dark mode */
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+  /* Above particles */
+}
+
+/* Particles Wrapper */
+#tsparticles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  /* Behind everything */
+}
+
+.container {
+  width: 100%;
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex: 1;
+  /* Take remaining height */
+}
+
+/* --- Header & 3D Logos --- */
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  position: relative;
+  z-index: 10;
+}
+
+.header-logo-left,
+.header-logo-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  /* Allocate space for logos */
+}
+
+.logo-3d {
+  height: 60px;
+  /* Adjust size as needed */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+}
+
+.logo-3d:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.title-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+}
+
+.app-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0;
+  color: var(--header-text);
+  text-align: center;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  color: var(--header-text);
+  cursor: pointer;
+  font-size: 1.2rem;
+  margin-top: 0.5rem;
+  transition: color 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  color: var(--secondary-color);
+}
+
+/* Home Page Header & Logos */
+.home-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.home-logo {
+  height: 80px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.2));
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.home-logo:hover {
+  transform: scale(1.1) rotate(5deg);
+}
+
+/* Glassmorphism Card */
+.card {
+  background: var(--card-bg);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  width: 100%;
+  transition: background 0.3s ease;
+}
+
+.title {
+  font-size: 1.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-color);
+}
+
+/* Form Elements */
+.input-group {
+  margin-bottom: 1.5rem;
+  text-align: left;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-color);
+}
+
+.form-control {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  font-size: 1rem;
+  box-sizing: border-box;
+  font-family: inherit;
+  background-color: var(--input-bg);
+  color: var(--input-text);
+  transition: all 0.3s ease;
+  box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.05);
+}
+
+.form-control:focus {
+  outline: none;
+  background-color: var(--input-bg);
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 4px rgba(0, 120, 212, 0.1);
+}
+
+/* Buttons */
+.btn {
+  width: 100%;
+  padding: 1.1rem;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary-color), #005a9e);
+  color: white;
+  box-shadow: 0 4px 15px rgba(0, 120, 212, 0.3);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+}
+
+.btn-secondary {
+  background: #6c757d;
+  color: white;
+}
+
+/* Quiz Styles */
+.quiz-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-color);
+  border-bottom: 2px solid rgba(0, 0, 0, 0.05);
+  padding-bottom: 1rem;
+}
+
+.question-text {
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 2rem;
+  color: var(--text-color);
+}
+
+.options-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.option-btn {
+  background: var(--option-bg);
+  color: var(--option-text);
+  border: 2px solid var(--option-border);
+  padding: 1.2rem;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+.option-btn:hover:not(:disabled) {
+  border-color: var(--primary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+.option-btn.correct {
+  background-color: #d4edda;
+  color: #155724;
+  border-color: #c3e6cb;
+}
+
+.option-btn.incorrect {
+  background-color: #f8d7da;
+  color: #721c24;
+  border-color: #f5c6cb;
+}
+
+/* Scrollbar for select dropdowns on some browsers */
+select option {
+  color: var(--text-color);
+  background: var(--card-bg);
+}
+
+.theme-toggle-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.5rem;
+  padding: 0;
+  margin-left: 15px;
+  color: white;
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+  transition: transform 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  transform: rotate(15deg) scale(1.1);
+}
+
+@media (max-width: 480px) {
+  .app-title {
+    font-size: 1.8rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+}
